@@ -70,9 +70,9 @@ export default function DashboardHomePage() {
         <div>
           <p className="text-xs font-bold tracking-widest text-rose-700 uppercase">
             {role === "admin"
-              ? "Admin Command Center"
+              ? "Admin Dashboard"
               : role === "volunteer"
-              ? "Volunteer Coordination Desk"
+              ? "Volunteer Dashboard"
               : "Donor Dashboard"}
           </p>
           <h1 className="mt-1.5 text-2xl font-extrabold text-slate-900 sm:text-3xl">

@@ -11,7 +11,7 @@ export function Footer() {
           <div className="space-y-4">
             <BrandLogo light />
             <p className="text-sm leading-relaxed text-slate-400">
-              Connecting voluntary blood donors with families and hospitals across all 64 districts of Bangladesh—fast, transparent, and free for everyone.
+              Connecting voluntary blood donors with families and hospitals across all 64 districts of Bangladesh. Fast, transparent, and free for everyone.
             </p>
             <div className="flex items-center gap-3 pt-1">
               {/* New X logo */}
