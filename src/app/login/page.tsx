@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Eye, EyeOff, LogIn } from "lucide-react";
 import { toast } from "sonner";
 import { signIn } from "@/lib/auth-client";
@@ -12,7 +12,6 @@ import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/Button";
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirectTo") || "/dashboard";
 
@@ -42,8 +41,7 @@ function LoginForm() {
       }
 
       toast.success("Logged in successfully!");
-      router.push(redirectTo);
-      router.refresh();
+      window.location.assign(redirectTo);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Login failed");
     } finally {

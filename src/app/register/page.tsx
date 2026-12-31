@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Upload, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { signUp } from "@/lib/auth-client";
@@ -15,7 +14,6 @@ import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/Button";
 
 export default function RegisterPage() {
-  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [bloodGroup, setBloodGroup] = useState("");
@@ -103,8 +101,7 @@ export default function RegisterPage() {
       }
 
       toast.success("Account created! Welcome to RoktoBondhu.");
-      router.push("/dashboard");
-      router.refresh();
+      window.location.assign("/dashboard");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Registration failed");
     } finally {
