@@ -3,9 +3,10 @@
 A full-stack Blood Donation web application built with Next.js App Router, TypeScript, Tailwind CSS, BetterAuth (MongoDB Adapter + JWT), Stripe Checkout, Recharts, Framer Motion, and Gemini AI.
 
 ## Live URL & Repositories
-- **Live Site:** Pending deployment
-- **Client GitHub:** Pending repository link
-- **Server GitHub:** Pending repository link
+- **Live Site:** https://bd-blood-donation-client.vercel.app
+- **Live API:** https://bd-blood-donation-server.vercel.app
+- **Client GitHub:** https://github.com/Nafsun-baust/BdBloodDonationClient
+- **Server GitHub:** https://github.com/Nafsun-baust/BdBloodDonationServer
 
 ## Purpose
 RoktoBondhu helps people find blood donors across all 64 districts and 490+ upazilas of Bangladesh, post urgent blood requests, coordinate donations with volunteers, and contribute funds to support community blood drives.
