@@ -38,7 +38,11 @@ function LoginForm() {
       });
 
       if (result.error) {
-        toast.error(result.error.message || "Invalid email or password");
+        const msg =
+          result.error.status && result.error.status >= 500
+            ? "Temporary server connection error. Please click Login again."
+            : result.error.message || "Invalid email or password";
+        toast.error(msg);
         return;
       }
 
