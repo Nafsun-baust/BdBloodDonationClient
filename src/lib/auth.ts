@@ -10,13 +10,23 @@ const globalForMongo = globalThis as unknown as {
   __bdBloodMongoClient?: MongoClient;
 };
 
-const client =
-  globalForMongo.__bdBloodMongoClient ?? new MongoClient(mongoUri);
-
-if (process.env.NODE_ENV !== "production") {
-  globalForMongo.__bdBloodMongoClient = client;
+function getMongoClient() {
+  if (!globalForMongo.__bdBloodMongoClient) {
+    globalForMongo.__bdBloodMongoClient = new MongoClient(mongoUri, {
+      maxPoolSize: 5,
+      minPoolSize: 0,
+      maxIdleTimeMS: 30000,
+      serverSelectionTimeoutMS: 10000,
+      connectTimeoutMS: 10000,
+      socketTimeoutMS: 20000,
+      retryWrites: true,
+      retryReads: true,
+    });
+  }
+  return globalForMongo.__bdBloodMongoClient;
 }
 
+const client = getMongoClient();
 const db = client.db(dbName);
 
 export const auth = betterAuth({
@@ -25,6 +35,8 @@ export const auth = betterAuth({
   trustedOrigins: [
     process.env.BETTER_AUTH_URL || "http://localhost:3000",
     process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+    "https://bd-blood-donation-client.vercel.app",
+    "http://localhost:3000",
   ],
   emailAndPassword: {
     enabled: true,
@@ -74,7 +86,9 @@ export const auth = betterAuth({
     expiresIn: 60 * 60 * 24 * 7,
     updateAge: 60 * 60 * 24,
     cookieCache: {
-      enabled: false,
+      enabled: true,
+      strategy: "jwt",
+      maxAge: 60 * 60 * 24 * 5,
     },
   },
   plugins: [jwt()],

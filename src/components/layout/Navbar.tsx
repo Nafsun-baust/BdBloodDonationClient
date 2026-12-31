@@ -80,6 +80,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={item.href === "/funding" ? false : undefined}
                 className={cn(
                   "rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors",
                   active
@@ -128,6 +129,7 @@ export function Navbar() {
                   </div>
                   <Link
                     href="/dashboard"
+                    prefetch={false}
                     onClick={() => setDropdownOpen(false)}
                     className="mt-1 flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
                   >
