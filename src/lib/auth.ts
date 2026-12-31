@@ -12,7 +12,7 @@ const globalForMongo = globalThis as unknown as {
 
 function getMongoClient() {
   if (!globalForMongo.__bdBloodMongoClient) {
-    globalForMongo.__bdBloodMongoClient = new MongoClient(mongoUri, {
+    const mc = new MongoClient(mongoUri, {
       maxPoolSize: 5,
       minPoolSize: 0,
       maxIdleTimeMS: 30000,
@@ -22,6 +22,12 @@ function getMongoClient() {
       retryWrites: true,
       retryReads: true,
     });
+    mc.on("topologyClosed", () => {
+      if (globalForMongo.__bdBloodMongoClient === mc) {
+        globalForMongo.__bdBloodMongoClient = undefined;
+      }
+    });
+    globalForMongo.__bdBloodMongoClient = mc;
   }
   return globalForMongo.__bdBloodMongoClient;
 }
@@ -87,7 +93,6 @@ export const auth = betterAuth({
     updateAge: 60 * 60 * 24,
     cookieCache: {
       enabled: true,
-      strategy: "jwt",
       maxAge: 60 * 60 * 24 * 5,
     },
   },
