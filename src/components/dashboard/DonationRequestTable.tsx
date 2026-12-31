@@ -59,16 +59,16 @@ export function DonationRequestTable({
   return (
     <>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[920px] text-left text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-xs font-bold tracking-wider text-slate-500 uppercase">
+        <table className="w-full text-left text-xs sm:text-sm">
+          <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
             <tr>
-              <th className="px-4 py-3.5">Recipient Name</th>
-              <th className="px-4 py-3.5">Recipient Location</th>
-              <th className="px-4 py-3.5">Date & Time</th>
-              <th className="px-4 py-3.5">Blood Group</th>
-              <th className="px-4 py-3.5">Status</th>
-              <th className="px-4 py-3.5">Donor Info</th>
-              <th className="px-4 py-3.5 text-right">Actions</th>
+              <th className="px-3 py-3">Recipient</th>
+              <th className="px-3 py-3">Location</th>
+              <th className="px-3 py-3">Date & Time</th>
+              <th className="px-3 py-3">Group</th>
+              <th className="px-3 py-3">Status</th>
+              <th className="px-3 py-3">Donor Info</th>
+              <th className="px-3 py-3 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 bg-white">
@@ -76,47 +76,47 @@ export function DonationRequestTable({
               const isBusy = busyId === req._id;
               return (
                 <tr key={req._id} className="hover:bg-slate-50/70">
-                  <td className="px-4 py-4 font-semibold text-slate-900">
+                  <td className="px-3 py-3.5 font-semibold text-slate-900">
                     {req.recipientName}
                   </td>
-                  <td className="px-4 py-4 text-slate-600">
+                  <td className="px-3 py-3.5 text-slate-600">
                     {req.recipientDistrict}, {req.recipientUpazila}
                   </td>
-                  <td className="px-4 py-4 text-slate-600">
+                  <td className="whitespace-nowrap px-3 py-3.5 text-slate-600">
                     <div className="font-medium text-slate-800">
                       {formatDate(req.donationDate)}
                     </div>
                     <div className="text-xs text-slate-500">{req.donationTime}</div>
                   </td>
-                  <td className="px-4 py-4">
-                    <span className="inline-flex h-8 min-w-[2.4rem] items-center justify-center rounded-lg bg-rose-50 px-2 text-xs font-extrabold text-rose-700">
+                  <td className="px-3 py-3.5">
+                    <span className="inline-flex h-7 min-w-[2.2rem] items-center justify-center rounded-lg bg-rose-50 px-2 text-xs font-extrabold text-rose-700">
                       {req.bloodGroup}
                     </span>
                   </td>
-                  <td className="px-4 py-4">
+                  <td className="px-3 py-3.5">
                     <span
                       className={cn(
-                        "inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold capitalize",
+                        "inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold capitalize",
                         DONATION_STATUS_STYLES[req.donationStatus]
                       )}
                     >
                       {req.donationStatus}
                     </span>
                   </td>
-                  <td className="px-4 py-4 text-xs text-slate-600">
+                  <td className="px-3 py-3.5 text-xs text-slate-600">
                     {req.donationStatus === "inprogress" || req.donorName ? (
-                      <div>
-                        <p className="font-semibold text-slate-800">
+                      <div className="max-w-[150px] truncate">
+                        <p className="truncate font-semibold text-slate-800">
                           {req.donorName || "—"}
                         </p>
-                        <p className="text-slate-500">{req.donorEmail || ""}</p>
+                        <p className="truncate text-slate-500">{req.donorEmail || ""}</p>
                       </div>
                     ) : (
                       <span className="text-slate-400">Not assigned</span>
                     )}
                   </td>
-                  <td className="px-4 py-4">
-                    <div className="flex flex-wrap items-center justify-end gap-1.5">
+                  <td className="px-3 py-3.5">
+                    <div className="flex flex-wrap items-center justify-end gap-1">
                       {/* Done & Cancel buttons when status is inprogress */}
                       {req.donationStatus === "inprogress" && (
                         <>

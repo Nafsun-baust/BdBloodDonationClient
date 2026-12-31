@@ -67,10 +67,14 @@ function LoginForm() {
 
       <form onSubmit={handleSubmit} className="mt-7 space-y-4">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+          <label
+            htmlFor="login-email"
+            className="mb-1.5 block text-xs font-semibold text-slate-700"
+          >
             Email Address
           </label>
           <input
+            id="login-email"
             type="email"
             required
             autoComplete="email"
@@ -82,11 +86,15 @@ function LoginForm() {
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+          <label
+            htmlFor="login-password"
+            className="mb-1.5 block text-xs font-semibold text-slate-700"
+          >
             Password
           </label>
           <div className="relative">
             <input
+              id="login-password"
               type={showPassword ? "text" : "password"}
               required
               autoComplete="current-password"

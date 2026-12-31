@@ -18,6 +18,34 @@ const QUICK_PROMPTS = [
   "How long does blood donation take?",
 ];
 
+function renderFormattedText(text: string) {
+  return text.split("\n").map((line, lineIdx) => {
+    const cleaned = line.replace(/^\s*[\*\-]\s+/, "• ");
+    const parts = cleaned.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+    return (
+      <p key={lineIdx} className={lineIdx > 0 ? "mt-1.5" : ""}>
+        {parts.map((part, idx) => {
+          if (part.startsWith("**") && part.endsWith("**")) {
+            return (
+              <strong key={idx} className="font-bold text-slate-900">
+                {part.slice(2, -2)}
+              </strong>
+            );
+          }
+          if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+            return (
+              <em key={idx} className="italic">
+                {part.slice(1, -1)}
+              </em>
+            );
+          }
+          return <span key={idx}>{part}</span>;
+        })}
+      </p>
+    );
+  });
+}
+
 export function BloodChatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -134,10 +162,12 @@ export function BloodChatbot() {
                     className={
                       msg.role === "user"
                         ? "max-w-[85%] rounded-2xl rounded-br-sm bg-rose-700 px-3.5 py-2.5 text-xs leading-relaxed text-white"
-                        : "max-w-[88%] whitespace-pre-line rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-slate-700 shadow-2xs"
+                        : "max-w-[88%] rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-slate-700 shadow-2xs"
                     }
                   >
-                    {msg.content}
+                    {msg.role === "assistant"
+                      ? renderFormattedText(msg.content)
+                      : msg.content}
                   </div>
                 </div>
               ))}
