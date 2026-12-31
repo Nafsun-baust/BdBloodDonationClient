@@ -73,7 +73,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/funding" className="transition hover:text-rose-400">
+                <Link href="/funding" prefetch={false} className="transition hover:text-rose-400">
                   Community Funding
                 </Link>
               </li>
@@ -92,12 +92,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="transition hover:text-rose-400">
+                <Link href="/dashboard" prefetch={false} className="transition hover:text-rose-400">
                   Donor Dashboard
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard/create-donation-request" className="transition hover:text-rose-400">
+                <Link href="/dashboard/create-donation-request" prefetch={false} className="transition hover:text-rose-400">
                   Post Urgent Request
                 </Link>
               </li>

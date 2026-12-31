@@ -1,11 +1,11 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Eye, EyeOff, LogIn } from "lucide-react";
+import { Eye, EyeOff, LayoutDashboard, LogIn } from "lucide-react";
 import { toast } from "sonner";
-import { signIn } from "@/lib/auth-client";
+import { authClient, signIn } from "@/lib/auth-client";
 import { clearCachedApiToken } from "@/lib/api-client";
 import { useCurrentUser } from "@/components/providers/AuthProvider";
 import { Navbar } from "@/components/layout/Navbar";
@@ -15,18 +15,12 @@ import { Button } from "@/components/ui/Button";
 function LoginForm() {
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirectTo") || "/dashboard";
-  const { isAuthenticated, isLoading } = useCurrentUser();
+  const { user, isAuthenticated, isLoading } = useCurrentUser();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-
-  useEffect(() => {
-    if (!isLoading && isAuthenticated) {
-      window.location.replace(redirectTo);
-    }
-  }, [isLoading, isAuthenticated, redirectTo]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,6 +42,8 @@ function LoginForm() {
         return;
       }
 
+      // Warm up the signed JWT session cookie cache before navigating
+      await authClient.getSession().catch(() => null);
       toast.success("Logged in successfully!");
       window.location.assign(redirectTo);
     } catch (err) {
@@ -56,6 +52,37 @@ function LoginForm() {
       setSubmitting(false);
     }
   };
+
+  if (!isLoading && isAuthenticated && user) {
+    return (
+      <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 text-center shadow-xl sm:p-9">
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+          <LayoutDashboard className="h-6 w-6" />
+        </span>
+        <h1 className="mt-4 text-2xl font-extrabold text-slate-900">
+          Already Signed In
+        </h1>
+        <p className="mt-2 text-sm text-slate-600">
+          You are signed in as{" "}
+          <span className="font-bold text-slate-900">{user.name}</span> ({user.email}).
+        </p>
+        <div className="mt-6 flex flex-col gap-2.5">
+          <Button
+            size="lg"
+            className="w-full"
+            onClick={() => window.location.assign(redirectTo)}
+          >
+            Continue to {redirectTo === "/funding" ? "Funding" : "Dashboard"}
+          </Button>
+          <Link href="/">
+            <Button variant="outline" size="lg" className="w-full">
+              Back to Home
+            </Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 shadow-xl sm:p-9">

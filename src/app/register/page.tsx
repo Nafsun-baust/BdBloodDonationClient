@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, Upload, UserPlus } from "lucide-react";
 import { toast } from "sonner";
-import { signUp } from "@/lib/auth-client";
+import { authClient, signUp } from "@/lib/auth-client";
 import { clearCachedApiToken } from "@/lib/api-client";
 import { uploadImageToImgbb } from "@/lib/imgbb";
 import { BD_DISTRICTS, getUpazilasByDistrict } from "@/data/locations";
@@ -100,6 +100,8 @@ export default function RegisterPage() {
         return;
       }
 
+      // Warm up the signed JWT session cookie cache before navigating to dashboard
+      await authClient.getSession().catch(() => null);
       toast.success("Account created! Welcome to RoktoBondhu.");
       window.location.assign("/dashboard");
     } catch (err) {
